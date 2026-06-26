@@ -162,7 +162,7 @@ function updatePlant(score: number, isWilted: boolean = false) {
         <path 
           d="M 120 210 Q 123 150, 117 105" 
           fill="none" 
-          stroke="#86EFAC" 
+          stroke="#75e19d" 
           strokeWidth="6" 
           strokeLinecap="round" 
         />
