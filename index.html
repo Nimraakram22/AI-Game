@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Idea Ecosystem</title>
+    <script>
+      // Ultra-robust patch to ensure window.fetch is writable and configurable via getter/setter.
+      // This prevents "Cannot set property fetch of #<Window> which has only a getter" errors
+      // when libraries (like formdata-polyfill) or platform scripts attempt to monkey-patch fetch.
+      (function() {
+        try {
+          var currentFetch = window.fetch;
+          Object.defineProperty(window, 'fetch', {
+            get: function() {
+              return currentFetch;
+            },
+            set: function(val) {
+              currentFetch = val;
+            },
+            configurable: true,
+            enumerable: true
+          });
+        } catch (e) {
+          console.warn('Failed to define fetch getter/setter on window:', e);
+          try {
+            var protoFetch = Window.prototype.fetch || window.fetch;
+            var currentProtoFetch = protoFetch;
+            Object.defineProperty(Window.prototype, 'fetch', {
+              get: function() {
+                return currentProtoFetch;
+              },
+              set: function(val) {
+                currentProtoFetch = val;
+              },
+              configurable: true,
+              enumerable: true
+            });
+          } catch (err2) {
+            console.warn('Failed to define fetch getter/setter on Window.prototype:', err2);
+          }
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

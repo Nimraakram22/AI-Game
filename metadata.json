@@ -1,0 +1,6 @@
+{
+  "name": "Idea Ecosystem",
+  "description": "An interactive educational game for middle schoolers to practice iterating and building strong essay arguments and thesis statements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
